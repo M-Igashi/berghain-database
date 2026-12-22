@@ -2,6 +2,8 @@
 
 This document defines which events and performances are included in the database, and how ambiguous cases are resolved. It is the canonical reference for all imports and corrections.
 
+An artist can have more than one performance on the same night and floor when the official running order lists them in separate slots, for example a solo set followed by a back-to-back set; these rows are not duplicates.
+
 ## Scope: the Saturday Klubnacht slot
 
 The database catalogs club nights that occupy the **Saturday Klubnacht slot** — nights starting Saturday 23:00 or later on the **Berghain main floor** and/or **Panorama Bar** — from opening night (18 December 2004) to present.
