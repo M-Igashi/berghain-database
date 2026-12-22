@@ -439,7 +439,7 @@ Lineups are imported about once a month from berghain.berlin. Late changes and s
 
 ### `GET /api/residents/current`
 
-Berghain does not publish a resident list, so this is a data-driven one: the 30 most active artists of the past 3 years (plus everyone tied with 30th place), limited to artists with at least 2 sets in the last 12 months. Takes no parameters.
+Berghain does not publish a resident list, so this is a data-driven one: the 30 most active artists of the past 3 years (plus everyone tied with 30th place), limited to artists with at least 2 sets in the last 12 months. Announced nights count only once they have happened. The list is recalculated about once a day. Takes no parameters.
 
 ```json
 [
@@ -463,8 +463,8 @@ Berghain does not publish a resident list, so this is a data-driven one: the 30 
 | `total_performances_3y` | Sets in the past 3 years (the ranking key) |
 | `berghain_performances_3y`, `panorama_performances_3y` | The same 3-year count, split by floor |
 | `recent_performances_1y` | Sets in the last 12 months |
-| `last_performance` | Most recent date, which can be an announced future night |
-| `total_performances`, `berghain_performances`, `panorama_performances` | All-time counts |
+| `last_performance` | Most recent date played |
+| `total_performances`, `berghain_performances`, `panorama_performances` | All-time counts, including announced future nights |
 
 ## Reference Data
 
@@ -539,6 +539,8 @@ Full-table dumps in JSON (default) or CSV (`?format=csv`). **$0.10 per request.*
 | `GET /api/export/events` | All events |
 | `GET /api/export/performances` | All performances |
 
+In the performances export, `event_id` is the same official id as everywhere else in the API, and `event_row_id` matches `id` in the events export.
+
 ## Discovery, Feeds, and Status
 
 | Endpoint | Description |
@@ -551,7 +553,7 @@ Full-table dumps in JSON (default) or CSV (`?format=csv`). **$0.10 per request.*
 | `GET /sitemap.xml` | XML sitemap |
 | `GET /feed.xml` | RSS feed of recent events |
 | `GET /robots.txt` | Robots directives |
-| `GET /health` | Health check |
+| `GET /health` | Health check: `200`, or `503` when the database is unavailable |
 
 ## HTML Pages
 
@@ -573,6 +575,10 @@ curl -H "Accept: text/markdown" https://berghain.ravers.workers.dev/artists/ben-
 
 | When | Change |
 | --- | --- |
+| 22 December 2026 | `/api/residents/current` counts only nights that have happened |
+| 22 December 2026 | `/api/export/performances`: `event_id` is now the official event id. The internal id moved to `event_row_id` |
+| 22 December 2026 | Malformed `limit`, `offset`, `page`, `year`, `month`, `venue`, and artist ids return `400` instead of being ignored, and unknown `/api/` paths return a JSON `404` |
+| 22 December 2026 | CORS exposes the x402 headers, so browser clients can pay for exports |
 | 14 November 2026 | `/api/performances` accepts up to 200 `artist_ids` per request again, free. If your sync got `400` or `402` for more than 20 ids between 12 and 14 November, it works again without changes |
 | November 2026 | Flyer PDFs are no longer sold: `/flyers/*` redirects to the official PDF, and `/api/flyers` adds `source_url` |
 | November 2026 | `/api/residents/current` adds `berghain_performances_3y` and `panorama_performances_3y` |
