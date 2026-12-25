@@ -28,6 +28,7 @@ The database catalogs club nights that occupy the **Saturday Klubnacht slot** �
 | Friday and weekday series (*…get perlonized!*, *Kompaktorama*, *Finest Friday*, Friday label nights, *Leisure System*, etc.) | Not in the Klubnacht slot |
 | Panorama-Bar-only specials (*Holy Saturday/Sunday/…*, *Finest X-Mas*, *Feel My Bicep, Johnson!*, standalone *Finest Saturday* nights) | A single-floor party is not a Klubnacht, even on a Saturday or holiday |
 | Concerts, theatre, Elektroakustischer Salon | Not club nights |
+| Cancelled nights | A night the club cancelled did not take place, so its announced line-up is not counted: 14 March to 25 April 2020, and 11 and 18 December 2021 |
 
 ## Parallel events on one night
 
